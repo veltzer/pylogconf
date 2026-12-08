@@ -1,4 +1,4 @@
-""" core.py """
+"""core.py"""
 
 import importlib
 import logging
@@ -16,7 +16,7 @@ from pyfakeuse import fake_use
 
 
 def setup_scrapy() -> None:
-    """ This is not needed as we pass "LOG_ENABLED":False to scrapy at init time """
+    """This is not needed as we pass "LOG_ENABLED":False to scrapy at init time"""
 
     def replace_configure_logging(*, install_root_handler: bool = False, settings: object = None) -> None:
         fake_use(install_root_handler)
@@ -61,12 +61,12 @@ def _excepthook(etype: type[BaseException], value: BaseException, _tb) -> None:
 
 
 def _str2bool(s: str) -> bool:
-    """ convert a string to a boolean value """
+    """convert a string to a boolean value"""
     return s in {"True", "T", "true", "t", "yes", "y", "1"}
 
 
 def setup_exceptions() -> None:
-    """ Only print the heart of the exception and not the stack trace """
+    """Only print the heart of the exception and not the stack trace"""
     # first set up the variables needed by the _excepthook function
     local_print_traceback = os.getenv("PYLOGCONF_PRINT_TRACEBACK")
     if local_print_traceback is not None:
@@ -79,7 +79,7 @@ def setup_exceptions() -> None:
 
 
 def setup_logging(level: int | str | None = None) -> None:
-    """ setup the logging system """
+    """setup the logging system"""
     # this matches the default logging level of the logging
     # library and makes sense...
 
@@ -122,7 +122,7 @@ def setup(level: int | str | None = None) -> None:
 
 
 def show_tree() -> None:
-    """ Show the logging tree """
+    """Show the logging tree"""
     logging_tree.printout()
 
 
@@ -183,8 +183,6 @@ def setup_syslog(name: str, level: int) -> None:
     root_logger.addHandler(handler)
     formatter = logging.Formatter(fmt=f"{name}[%(process)d]: %(levelname)s: %(message)s")
     handler.setFormatter(formatter)
-
-
 
 
 def remove_all_root_handlers() -> None:
